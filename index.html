@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuVerify — Certificate & Offer Letter Authenticity Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>DocuVerify</h1>
+    </div>
+    <span class="badge">SHA-256 + Forensic Check</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Instant Offer Letter & Certificate Integrity Check</h2>
+      <p>Detect modified terms, suspicious metadata, or altered document fingerprints before onboarding or verification.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="card input-card">
+        <div class="card-header">
+          <h3>1. Document Input</h3>
+          <div class="sample-actions">
+            <button type="button" id="btnSampleClean" class="btn-ghost">Sample Authentic</button>
+            <button type="button" id="btnSampleTampered" class="btn-ghost">Sample Tampered</button>
+          </div>
+        </div>
+
+        <label class="dropzone" for="fileInput" id="dropzone">
+          <input type="file" id="fileInput" accept=".txt,.pdf,.png,.jpg,.jpeg,.html,.json" hidden />
+          <p class="drop-title">Drop a certificate/offer file here or click to browse</p>
+          <p class="drop-sub" id="fileMeta">Supports TXT, PDF, PNG, JPG — or paste document text below</p>
+        </label>
+
+        <label for="docText" class="field-label">Document Content / Extracted Text</label>
+        <textarea id="docText" rows="9" placeholder="Paste offer letter, internship certificate, or marksheet text here..."></textarea>
+
+        <label for="expectedHash" class="field-label">Registered Issuer SHA-256 Hash (Optional)</label>
+        <input type="text" id="expectedHash" placeholder="Leave blank to auto-check against demo registry" />
+
+        <button type="button" id="btnVerify" class="btn-primary">Run Forensic Verification</button>
+      </div>
+
+      <div class="card result-card" id="resultCard">
+        <div class="card-header">
+          <h3>2. Verification Report</h3>
+          <span id="statusPill" class="pill neutral">Awaiting Input</span>
+        </div>
+
+        <div class="score-box">
+          <div>
+            <span class="muted">Trust Score</span>
+            <div id="trustScore" class="score-value">-- / 100</div>
+          </div>
+          <div class="hash-box">
+            <span class="muted">Computed SHA-256</span>
+            <code id="computedHash">Not computed yet</code>
+          </div>
+        </div>
+
+        <div class="findings-section">
+          <h4>Forensic Findings</h4>
+          <ul id="findingsList" class="findings-list">
+            <li class="muted">Run a scan or click a sample button to see red flags and integrity checks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
